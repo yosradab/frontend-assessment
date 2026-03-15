@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import beamLineSvg from '../assets/Beam Line.svg';
+import beamLineSvg from '../assets/beam-line.svg';
 
 const lines = [
   { text: 'We understand your pain..', highlight: false },

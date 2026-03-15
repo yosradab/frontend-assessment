@@ -1,10 +1,10 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import lightBeamSvg from '../assets/Light Beam.svg';
-import frameBgSvg from '../assets/Frame 1000005931.svg';
-import beamLineSvg from '../assets/Beam Line.svg';
+import lightBeamSvg from '../assets/light-beam.svg';
+import frameBgSvg from '../assets/frame-bg.svg';
+import beamLineSvg from '../assets/beam-line.svg';
 import particlesSvg from '../assets/particles.svg';
-import processTitlePng from '../assets/Every idea starts in the light\u2028We build it right..png';
+import processTitlePng from '../assets/process-title.png';
 
 const steps = [
   {

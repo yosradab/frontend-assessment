@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import particlesSvg from '../assets/particles.svg';
 import lightRaysSvg from '../assets/light-rays.svg';
-import heroVisualPng from '../assets/envato-labs-image-edit - 2026-02-07T234340.467 1.png';
+import heroVisualPng from '../assets/hero-visual.png';
 
 
 const Hero = () => {
