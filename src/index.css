@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #020617;
+  --text-color: #ffffff;
+  --primary-glow: rgba(70, 111, 255, 0.45);
+  --hero-text: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.7) 100%);
+  --nav-bg: rgba(2, 6, 23, 0.8);
+  --nav-border: rgba(70, 111, 255, 0.3);
+  --sub-text: #94a3b8;
+  --beam-color: #466FFF;
+  --cta-bg: #466FFF;
+  --cta-text: #ffffff;
+  --cta-border: rgba(70, 111, 255, 0.5);
+  --flare-color: #00F0FF;
+}
+
+.light-mode {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --primary-glow: rgba(255, 255, 255, 0.1);
+  --hero-text: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.02);
+  --nav-border: rgba(255, 255, 255, 0.08);
+  --sub-text: #8E8E8E;
+  --beam-color: #ffffff;
+  --cta-bg: #ffffff;
+  --cta-text: #000000;
+  --cta-border: rgba(255, 255, 255, 0.2);
+  --flare-color: #ffffff;
+}
+
+.light-mode .theme-filter {
+  filter: grayscale(1) brightness(1.2) contrast(1.1) !important;
+}
+
+.light-mode img[src$=".svg"], 
+.light-mode svg {
+  filter: grayscale(1) brightness(100) contrast(100); /* Force white for SVGs */
+}
+
+/* Specific exclusions for elements that should remain visible but monochromatic */
+.light-mode .no-invert {
+  filter: grayscale(1) !important;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased transition-colors duration-500;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .hero-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-b from-white to-white/70;
+  }
+
+  .nav-glass {
+    @apply bg-transparent backdrop-blur-sm border border-white/10 rounded-[10px];
+    box-shadow: inset 0px 2px 0px rgba(255, 255, 255, 0.1), inset 0px 4px 17.2px #466FFF;
+  }
+
+  .premium-btn {
+    @apply relative px-6 py-3 rounded-lg font-poppins font-semibold transition-all duration-300 active:scale-95 overflow-hidden;
+  }
+
+  .premium-btn-primary {
+    @apply bg-primary/10 border border-primary text-white;
+    box-shadow: inset 1px -2px 11.5px rgba(64, 107, 254, 0.49);
+  }
+
+  .premium-btn-white {
+    @apply bg-white text-[#001F8C] hover:bg-white/90;
+  }
+
+  .glow-box {
+    @apply absolute pointer-events-none;
+    filter: blur(50px);
+  }
+}
+
+.blur-60 { filter: blur(60px); }
+.blur-50 { filter: blur(50px); }
+.blur-40 { filter: blur(40px); }
+.blur-20 { filter: blur(20px); }
+.blur-16 { filter: blur(16px); }
+.blur-10 { filter: blur(10px); }
+.blur-6 { filter: blur(6px); }
+.blur-2 { filter: blur(2px); }
+
+/* Animation keyframes */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(-2.5deg); }
+  50% { transform: translateY(-10px) rotate(-1.5deg); }
+  100% { transform: translateY(0px) rotate(-2.5deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Cinematic Reveal Utility */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.section-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fluid Typography for Hero */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: clamp(2rem, 10vw, 3rem) !important;
+    line-height: 1.1 !important;
+  }
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+}
+
+/* theme-filter is handled above for monochromatic mode */
