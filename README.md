@@ -1,70 +1,59 @@
-# Frontend Assessment — Interactive Landing Page
+# Frontend Assessment — Landing page interactive
 
-A high-performance, responsive landing page recreation using **React**, **Tailwind CSS**, and **Framer Motion**. This project features complex SVG animations, a dynamic light/dark theme system, and pixel-faithful layouts.
+Intégration d'une landing page à partir d'une maquette, réalisée pour un **test technique frontend**. Elle est construite avec **React**, **Tailwind CSS** et **Framer Motion**, avec des animations SVG liées au scroll et un thème clair / sombre.
 
-## ✨ Features
+## Fonctionnalités
 
-- **Dynamic Light Beam Animation**: A custom scroll-linked ray effect with particles and glows.
-- **Theme Support**: Seamless switching between Dark and Light modes with persistent state.
-- **Premium Aesthetics**: Glassmorphism effects, rich color gradients, and micro-animations.
-- **Fully Responsive**: Optimized for everything from mobile phones up to high-definition monitors.
+- **Faisceau lumineux animé** : effet de rayon lié au scroll (`useScroll`, `useTransform`), avec particules et halos en SVG
+- **Thème clair / sombre** : bouton dans la barre de navigation
+- **Rendu fidèle à la maquette** : effets de verre dépoli (glassmorphism), dégradés, micro-animations
+- **Responsive** du mobile aux écrans haute définition, avec menu mobile
 
-## 🚀 Tech Stack
+## Sections
 
-- **Core**: React (Vite)
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Icons/Assets**: Custom SVGs
+| Composant | Contenu |
+|---|---|
+| `Navbar` | Navigation, menu mobile, bouton contact, changement de thème |
+| `Hero` | Section d'accroche avec le faisceau lumineux animé |
+| `PainPoint` | Présentation du problème adressé |
+| `HowItWorks` | Étapes de fonctionnement |
 
-## 🛠️ Getting Started
+## Stack technique
 
-### Prerequisites
+| Élément | Technologie |
+|---|---|
+| Framework | React 19 (Vite) |
+| Style | Tailwind CSS, PostCSS, Autoprefixer |
+| Animations | Framer Motion |
+| Visuels | SVG sur mesure (faisceau, rayons, particules) |
+| Qualité | ESLint |
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [npm](https://www.npmjs.com/) (v9 or higher)
+## Structure
 
-### Local Development
+```
+src/
+├── assets/       # SVG et images (faisceau, particules, rayons…)
+├── components/   # Navbar, Hero, PainPoint, HowItWorks
+├── App.jsx       # Composition des sections
+└── index.css     # Styles globaux, variables de thème, Tailwind
+```
 
-1. **Clone the repository** (if applicable):
-   ```bash
-   # cd into the project directory
-   cd frontend-assessment
-   ```
+## Lancer en local
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+Prérequis : Node.js 18+.
 
-3. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
 
-4. **Open your browser**:
-   Navigate to `http://localhost:5173` to view the application.
+Build de production :
 
-### Building for Production
-
-To create an optimized production build:
 ```bash
 npm run build
-```
-To preview the production build locally:
-```bash
 npm run preview
 ```
 
----
+## Auteur
 
-## 📁 Project Structure
-
-```text
-src/
-├── assets/      # Optimized SVG assets (Light Beam, Particles, etc.)
-├── components/  # Reusable UI sections and functional components
-├── hooks/       # Custom scroll and theme logic
-├── App.jsx      # Main application entry and section composition
-└── index.css    # Global design system & Tailwind configuration
-```
-# frontend-assessment
+**Yosra Dab** — Ingénieure logiciel Full Stack · [Portfolio](https://yosradab.vercel.app) · [GitHub](https://github.com/yosradab) · [LinkedIn](https://linkedin.com/in/yosradab)
